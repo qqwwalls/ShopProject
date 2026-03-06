@@ -1,0 +1,9 @@
+[Bb]in/
+[Ob]j/
+
+*.db
+
+
+.vscode/
+
+*.log
