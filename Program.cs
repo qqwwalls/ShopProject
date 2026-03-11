@@ -1,25 +1,15 @@
-﻿using ShopProject.Services;
-using ShopProject.Data;
-using ShopProject.Entities;
-using System.Linq;
+﻿using System;
+using ShopProject.Services;
 
-var service = new ProductService();
-service.InitDb();
+var shop = new Shop();
 
-using (var db = new AppDbContext()) {
-    if (!db.Categories.Any()) {
-        db.Categories.Add(new Category { Name = "Електроніка" });
-        db.SaveChanges();
-    }
-}
+shop.AddCategory("Electronics"); 
 
-service.CreateProduct("Steam Deck", "Linux Console", 25000, 10, 1);
-service.CreateProduct("Arch PC", "Custom Rig", 60000, 0, 1);
-service.CreateProduct("GPU RTX 5090", "Future", 120000, 1, 1);
-service.CreateProduct("Monitor", "4K OLED", 35000, 5, 1);
+shop.AddProduct("Smartphone", "Flagship", 800, 10, 1);
+shop.AddProduct("Laptop", "Linux workstation", 1500, 0, 1);
 
-service.UpdateName(1, "Steam Deck OLED");
-service.UpdateStock(4, 15);
+var cat = shop.GetCategoryByProductId(1);
+Console.WriteLine($"Product #1 Category: {cat?.Name}");
 
-service.ShowOutOfStock();
-service.ShowTop3();
+var products = shop.GetProductsByCategoryId(1);
+Console.WriteLine($"Products in category #1: {products.Count}");
